@@ -40,7 +40,7 @@ TEMP_INFO = {
 BREED_INFO = {
     "Bengal": {
         "emoji": "🐆",
-        "desc": "Bengal memiliki pola bulu menyerupai macan tutul kecil. Sangat aktif, energik, dan suka bermain.",
+        "desc": "Bengal merupakan ras kucing yang berasal dari Amerika Serikat hasil persilangan Asian Leopard Cat dengan kucing domestik. Ras ini memiliki ciri khas berupa pola bulu spotted atau rosetted menyerupai macan tutul, tubuh atletis, dan otot yang kuat. Bengal dikenal sangat aktif, cerdas, energik, serta gemar bermain dan memanjat.",
         "origin": "Amerika Serikat",
         "temperament": "Aktif, Cerdas, Suka Bermain",
         "coat": "Pendek, Spotted/Rosetted",
@@ -52,10 +52,11 @@ BREED_INFO = {
         "temp_sensitivity": "normal",
         "temp_note": "Bulu pendeknya cukup adaptif, tapi tetap sediakan tempat teduh saat cuaca sangat panas dan hindari kandang tanpa sirkulasi udara.",
     },
+
     "Maine Coon": {
         "emoji": "🦋",
-        "desc": "Maine Coon adalah salah satu ras kucing terbesar di dunia dengan bulu tebal dan kepribadian yang ramah.",
-        "origin": "Amerika Serikat",
+        "desc": "Maine Coon merupakan salah satu ras kucing domestik terbesar yang berasal dari negara bagian Maine, Amerika Serikat. Ciri khasnya adalah tubuh besar, bulu panjang dan lebat, telinga berjumbai (lynx tips), serta ekor panjang dan mengembang. Ras ini dikenal ramah, cerdas, dan mudah beradaptasi.",
+        "origin": "Maine, Amerika Serikat",
         "temperament": "Ramah, Cerdas, Lucu",
         "coat": "Panjang, Tebal",
         "size": "Besar",
@@ -66,10 +67,11 @@ BREED_INFO = {
         "temp_sensitivity": "panas",
         "temp_note": "Bulu tebalnya dibuat untuk iklim dingin, jadi rawan kepanasan di cuaca tropis/lembap. Sediakan ruangan sejuk dan air minum yang cukup, hindari paparan matahari langsung terlalu lama.",
     },
+
     "Persian": {
         "emoji": "👑",
-        "desc": "Persian dikenal dengan bulu panjang mewah dan wajah datar yang khas. Sifatnya tenang dan penyayang.",
-        "origin": "Iran",
+        "desc": "Persian merupakan salah satu ras kucing tertua yang berasal dari wilayah Persia (Iran). Ras ini memiliki ciri khas berupa bulu panjang dan lebat, wajah datar (brachycephalic), hidung pesek, serta mata yang besar dan bulat. Persian dikenal memiliki sifat tenang, lembut, dan penyayang.",
+        "origin": "Persia (Iran)",
         "temperament": "Tenang, Penyayang, Kalem",
         "coat": "Panjang, Lebat",
         "size": "Sedang",
@@ -80,9 +82,10 @@ BREED_INFO = {
         "temp_sensitivity": "panas",
         "temp_note": "Bulu lebat + wajah datar (brachycephalic) membuatnya sulit membuang panas tubuh dan rentan heatstroke. Jaga ruangan tetap sejuk (idealnya ber-AC) saat suhu tinggi.",
     },
+
     "Siamese": {
         "emoji": "🗣️",
-        "desc": "Siamese terkenal sangat vokal dan suka berinteraksi dengan manusia. Memiliki mata biru yang khas.",
+        "desc": "Siamese merupakan ras kucing yang berasal dari Thailand. Ras ini memiliki ciri khas tubuh ramping, mata berwarna biru, telinga besar, serta pola warna point pada wajah, telinga, kaki, dan ekor. Siamese dikenal sangat vokal, cerdas, aktif, dan senang berinteraksi dengan manusia.",
         "origin": "Thailand",
         "temperament": "Sosial, Vokal, Penasaran",
         "coat": "Pendek, Point-Colored",
@@ -92,21 +95,22 @@ BREED_INFO = {
         "grooming_level": 2,
         "good_for": "Pemilik yang senang interaksi intens & kucing yang 'ngobrol' banyak.",
         "temp_sensitivity": "dingin",
-        "temp_note": "Bulunya tipis sehingga kurang tahan suhu dingin — warna 'point' pada wajah/kaki/ekor juga bisa menggelap saat kedinginan. Hindari ruangan ber-AC terlalu dingin tanpa tempat berjemur.",
+        "temp_note": "Bulunya tipis sehingga kurang tahan suhu dingin. Hindari ruangan ber-AC terlalu dingin tanpa tempat berjemur.",
     },
+
     "Sphynx": {
         "emoji": "🔮",
-        "desc": "Sphynx dikenal sebagai kucing tanpa bulu dengan tubuh hangat dan sifat yang sangat penyayang.",
+        "desc": "Sphynx merupakan ras kucing yang berasal dari Kanada akibat mutasi genetik alami. Ciri khasnya adalah tubuh yang hampir tidak memiliki bulu, kulit berlipat, telinga besar, serta tubuh yang terasa hangat saat disentuh. Sphynx dikenal ramah, penyayang, aktif, dan senang menjadi pusat perhatian.",
         "origin": "Kanada",
         "temperament": "Ekstrovert, Ramah, Suka Perhatian",
-        "coat": "Tanpa Bulu",
+        "coat": "Hampir Tanpa Bulu",
         "size": "Sedang",
-        "lifespan": "9–15 tahun",
+        "lifespan": "8–14 tahun",
         "activity_level": 4,
         "grooming_level": 3,
         "good_for": "Pemilik yang tidak masalah dengan perawatan kulit rutin & suhu ruangan hangat.",
         "temp_sensitivity": "dingin",
-        "temp_note": "Tanpa bulu sama sekali, jadi sangat mudah kedinginan dan bisa hipotermia. Jauhkan dari AC/kipas langsung, sediakan sweater dan selimut hangat, terutama malam hari.",
+        "temp_note": "Tanpa bulu, Sphynx sangat mudah kedinginan dan sensitif terhadap sinar matahari langsung. Jauhkan dari AC/kipas langsung, sediakan sweater atau selimut hangat bila diperlukan.",
     },
 }
 
@@ -117,33 +121,37 @@ BREED_INFO = {
 #   tags       : kategori kebutuhan produk
 PRODUCTS = {
     "Bengal": [
-        {"icon": "💧", "cat": "Aksesoris", "name": "Pet Water Fountain", "brand": "Catit", "desc": "Bengal menyukai air mengalir", "price_tier": 2, "rating": 4.6, "tags": ["aksesoris"]},
-        {"icon": "🧩", "cat": "Mainan", "name": "Interactive Laser Toy", "brand": "PetSafe", "desc": "Menyalurkan energi tinggi Bengal", "price_tier": 1, "rating": 4.7, "tags": ["mainan"]},
-        {"icon": "🐟", "cat": "Nutrisi", "name": "Premium Salmon Wet Food", "brand": "Royal Canin", "desc": "Protein tinggi untuk Bengal aktif", "price_tier": 3, "rating": 4.8, "tags": ["nutrisi"]},
-        {"icon": "🛁", "cat": "Grooming", "name": "Rubber Brush", "brand": "FURminator", "desc": "Menjaga kilau bulu Bengal", "price_tier": 1, "rating": 4.4, "tags": ["grooming"]},
+        {"icon": "🐟", "cat": "Nutrisi", "name": "Royal Canin Bengal Adult", "brand": "Royal Canin", "desc": "Protein tinggi untuk Bengal yang aktif", "price_tier": 3, "rating": 4.9, "tags": ["nutrisi"]},
+        {"icon": "🎾", "cat": "Mainan", "name": "Interactive Ball Toy", "brand": "Catit", "desc": "Melatih insting berburu dan menjaga aktivitas", "price_tier": 2, "rating": 4.8, "tags": ["mainan"]},
+        {"icon": "🧣", "cat": "Aksesoris", "name": "Flower Water Fountain", "brand": "Catit", "desc": "Bengal menyukai air yang mengalir", "price_tier": 2, "rating": 4.8, "tags": ["aksesoris"]},
+        {"icon": "🛁", "cat": "Grooming", "name": "Cat Shampoo Aloe Vera", "brand": "Bioline", "desc": "Menjaga kebersihan kulit dan bulu", "price_tier": 1, "rating": 4.7, "tags": ["grooming"]}
     ],
+
     "Maine Coon": [
-        {"icon": "🏰", "cat": "Furniture", "name": "XXL Cat Tree", "brand": "PawHut", "desc": "Cocok untuk ukuran tubuh besar", "price_tier": 3, "rating": 4.7, "tags": ["furniture"]},
-        {"icon": "✨", "cat": "Grooming", "name": "Long Hair Brush", "brand": "FURminator", "desc": "Merawat bulu panjang Maine Coon", "price_tier": 2, "rating": 4.6, "tags": ["grooming"]},
-        {"icon": "📦", "cat": "Aksesoris", "name": "Extra Large Litter Box", "brand": "Catit", "desc": "Ukuran sesuai tubuh besar", "price_tier": 2, "rating": 4.5, "tags": ["aksesoris"]},
-        {"icon": "💪", "cat": "Nutrisi", "name": "Large Breed Formula", "brand": "Royal Canin", "desc": "Mendukung pertumbuhan optimal", "price_tier": 2, "rating": 4.6, "tags": ["nutrisi"]},
+        {"icon": "🍖", "cat": "Nutrisi", "name": "Maine Coon Adult", "brand": "Royal Canin", "desc": "Dirancang khusus untuk Maine Coon", "price_tier": 3, "rating": 4.9, "tags": ["nutrisi"]},
+        {"icon": "🏠", "cat": "Furniture", "name": "XXL Cat Tree", "brand": "M-Pets", "desc": "Menopang tubuh besar Maine Coon", "price_tier": 3, "rating": 4.8, "tags": ["furniture"]},
+        {"icon": "🧴", "cat": "Grooming", "name": "Deshedding Brush", "brand": "Furminator", "desc": "Mengurangi bulu rontok", "price_tier": 2, "rating": 4.8, "tags": ["grooming"]},
+        {"icon": "🛏️", "cat": "Aksesoris", "name": "XL Cat Bed", "brand": "Trixie", "desc": "Tempat tidur nyaman berukuran besar", "price_tier": 2, "rating": 4.7, "tags": ["aksesoris"]}
     ],
+
     "Persian": [
-        {"icon": "👑", "cat": "Grooming", "name": "Fine Tooth Comb", "brand": "Hertzko", "desc": "Mengurangi kusut pada bulu panjang", "price_tier": 1, "rating": 4.5, "tags": ["grooming"]},
-        {"icon": "💎", "cat": "Grooming", "name": "Tear Stain Wipes", "brand": "Burt's Bees", "desc": "Membersihkan area mata", "price_tier": 1, "rating": 4.4, "tags": ["grooming", "kesehatan"]},
-        {"icon": "🛋️", "cat": "Furniture", "name": "Luxury Cat Sofa", "brand": "PetFusion", "desc": "Nyaman untuk istirahat", "price_tier": 3, "rating": 4.7, "tags": ["furniture"]},
-        {"icon": "🌾", "cat": "Nutrisi", "name": "Hairball Control Formula", "brand": "Royal Canin", "desc": "Mengurangi hairball", "price_tier": 2, "rating": 4.6, "tags": ["nutrisi", "kesehatan"]},
+        {"icon": "🥣", "cat": "Nutrisi", "name": "Persian Adult", "brand": "Royal Canin", "desc": "Membantu mengurangi hairball", "price_tier": 3, "rating": 4.9, "tags": ["nutrisi"]},
+        {"icon": "🧴", "cat": "Grooming", "name": "Slicker Brush", "brand": "Hartz", "desc": "Merapikan bulu panjang Persia", "price_tier": 2, "rating": 4.7, "tags": ["grooming"]},
+        {"icon": "🧴", "cat": "Grooming", "name": "Cat Shampoo Long Hair", "brand": "Bioline", "desc": "Menjaga bulu tetap lembut dan wangi", "price_tier": 1, "rating": 4.6, "tags": ["grooming"]},
+        {"icon": "🛋️", "cat": "Furniture", "name": "Soft Cat Bed", "brand": "M-Pets", "desc": "Tempat istirahat nyaman untuk Persia", "price_tier": 2, "rating": 4.7, "tags": ["furniture"]}
     ],
+
     "Siamese": [
-        {"icon": "🗣️", "cat": "Mainan", "name": "Interactive Talking Toy", "brand": "PetSafe", "desc": "Teman bermain si vokal", "price_tier": 2, "rating": 4.5, "tags": ["mainan"]},
-        {"icon": "🌡️", "cat": "Aksesoris", "name": "Window Perch", "brand": "K&H Pet Products", "desc": "Tempat favorit berjemur", "price_tier": 1, "rating": 4.6, "tags": ["aksesoris"]},
-        {"icon": "🎯", "cat": "Mainan", "name": "Feather Teaser", "brand": "Cat Dancer", "desc": "Melatih insting berburu", "price_tier": 1, "rating": 4.7, "tags": ["mainan"]},
-        {"icon": "🥢", "cat": "Nutrisi", "name": "Lean Protein Formula", "brand": "Orijen", "desc": "Menjaga tubuh tetap ramping", "price_tier": 2, "rating": 4.5, "tags": ["nutrisi"]},
+        {"icon": "🍗", "cat": "Nutrisi", "name": "Indoor Adult", "brand": "Pro Plan", "desc": "Menjaga berat badan ideal Siamese", "price_tier": 3, "rating": 4.8, "tags": ["nutrisi"]},
+        {"icon": "😺", "cat": "Mainan", "name": "Feather Wand Toy", "brand": "Trixie", "desc": "Melatih insting berburu dan mengurangi bosan", "price_tier": 1, "rating": 4.8, "tags": ["mainan"]},
+        {"icon": "😺", "cat": "Mainan", "name": "Cat Tunnel", "brand": "M-Pets", "desc": "Tempat bermain favorit kucing aktif", "price_tier": 2, "rating": 4.7, "tags": ["mainan"]},
+        {"icon": "🧸", "cat": "Aksesoris", "name": "Hanging Hammock", "brand": "Catit", "desc": "Tempat bersantai setelah bermain", "price_tier": 2, "rating": 4.6, "tags": ["aksesoris"]}
     ],
+
     "Sphynx": [
-        {"icon": "🧴", "cat": "Grooming", "name": "Hypoallergenic Wipes", "brand": "Vetericyn", "desc": "Membersihkan kulit tanpa iritasi", "price_tier": 2, "rating": 4.6, "tags": ["grooming", "kesehatan"]},
-        {"icon": "🧣", "cat": "Aksesoris", "name": "Cat Sweater", "brand": "Catit", "desc": "Menjaga tubuh tetap hangat", "price_tier": 1, "rating": 4.5, "tags": ["aksesoris"]},
-        {"icon": "☀️", "cat": "Aksesoris", "name": "Heated Blanket", "brand": "K&H Pet Products", "desc": "Memberikan kehangatan ekstra", "price_tier": 2, "rating": 4.6, "tags": ["aksesoris"]},
-        {"icon": "💊", "cat": "Kesehatan", "name": "Heart Health Supplement", "brand": "Zesty Paws", "desc": "Mendukung kesehatan jantung", "price_tier": 3, "rating": 4.7, "tags": ["kesehatan"]},
+        {"icon": "🍖", "cat": "Nutrisi", "name": "Royal Canin Anallergenic", "brand": "Royal Canin", "desc": "Memenuhi kebutuhan energi Sphynx", "price_tier": 3, "rating": 4.8, "tags": ["nutrisi"]},
+        {"icon": "🧴", "cat": "Grooming", "name": "Hypoallergenic Cat Shampoo", "brand": "Virbac", "desc": "Membersihkan kulit sensitif tanpa iritasi", "price_tier": 2, "rating": 4.8, "tags": ["grooming"]},
+        {"icon": "🧣", "cat": "Aksesoris", "name": "Cat Sweater", "brand": "Pet Pretty", "desc": "Menjaga tubuh tetap hangat", "price_tier": 1, "rating": 4.7, "tags": ["aksesoris"]},
+        {"icon": "🔥", "cat": "Furniture", "name": "Warm Cat Bed", "brand": "Trixie", "desc": "Memberikan kehangatan saat beristirahat", "price_tier": 2, "rating": 4.7, "tags": ["furniture"]}
     ],
 }
