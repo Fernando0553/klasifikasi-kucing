@@ -1,0 +1,777 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap");
+
+/* ── ROOT VARS ── */
+:root {
+  --bg: #0d0d0f;
+  --bg2: #131318;
+  --bg3: #1a1a22;
+  --card: #16161e;
+  --border: rgba(255, 255, 255, 0.07);
+  --border2: rgba(255, 255, 255, 0.12);
+  --accent: #c8a96e;
+  --accent2: #e8c97a;
+  --accent3: #f5e1a4;
+  --text: #e8e4dc;
+  --text2: #9e9a92;
+  --text3: #625f59;
+  --success: #6fcf97;
+  --danger: #eb5757;
+  --info: #56ccf2;
+  --radius: 16px;
+  --radius2: 24px;
+  --shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  --glow: 0 0 40px rgba(200, 169, 110, 0.15);
+}
+
+/* ── GLOBAL RESET ── */
+html, body, [class*="css"] {
+  font-family: "DM Sans", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.stApp { background: var(--bg); }
+
+.block-container {
+  max-width: 1200px;
+  padding: 2rem 2rem 4rem;
+  margin: 0 auto;
+}
+
+#MainMenu, footer { visibility: hidden; }
+
+header[data-testid="stHeader"] {
+  background: var(--bg) !important;
+}
+.stDeployButton { display: none; }
+div[data-testid="stToolbar"] { display: none; }
+
+/* ── HERO HEADER ── */
+.hero {
+  text-align: center;
+  padding: 3.5rem 2rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 300px;
+  background: radial-gradient(ellipse, rgba(200, 169, 110, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-block;
+  font-family: "Space Mono", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(200, 169, 110, 0.35);
+  padding: 0.35rem 1rem;
+  border-radius: 100px;
+  margin-bottom: 1.5rem;
+  background: rgba(200, 169, 110, 0.06);
+}
+
+.hero-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--text);
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+.hero-title em { font-style: italic; color: var(--accent2); }
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--text2);
+  font-weight: 300;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.hero-divider {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  margin: 2rem auto 0;
+}
+
+.highlight-breed { color: #e8c97a; font-weight: 700; }
+
+/* ── RESULT CARD ── */
+.result-card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius2);
+  overflow: hidden;
+  box-shadow: var(--shadow), var(--glow);
+  margin: 2rem 0;
+}
+
+.result-header {
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, rgba(200, 169, 110, 0.12) 0%, rgba(200, 169, 110, 0.03) 100%);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.result-emoji { font-size: 2.5rem; }
+
+.result-label {
+  font-family: "Space Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.2rem;
+}
+
+.result-breed {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.result-body { padding: 1.5rem 2rem; }
+
+.result-confidence {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.conf-bar-wrap {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.conf-bar {
+  height: 100%;
+  border-radius: 100px;
+  background: linear-gradient(90deg, var(--accent), var(--accent3));
+  transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.conf-pct {
+  font-family: "Space Mono", monospace;
+  font-size: 0.82rem;
+  color: var(--accent2);
+  min-width: 48px;
+  text-align: right;
+}
+
+.result-desc {
+  font-size: 0.92rem;
+  color: var(--text2);
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
+.stat-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.stat-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.78rem;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-pill:hover {
+  background: rgba(200, 169, 110, 0.08);
+  border-color: rgba(200, 169, 110, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.stat-pill strong { color: var(--text); font-weight: 500; }
+
+/* ── TOP PREDICTIONS ── */
+.pred-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.pred-row:last-child { border-bottom: none; }
+.pred-name { font-size: 0.88rem; color: var(--text); }
+
+.pred-bar-wrap {
+  flex: 1;
+  margin: 0 1rem;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.pred-bar { height: 100%; border-radius: 100px; background: var(--accent); }
+
+.pred-pct {
+  font-family: "Space Mono", monospace;
+  font-size: 0.75rem;
+  color: var(--text3);
+  min-width: 38px;
+  text-align: right;
+}
+
+/* ── PRODUCT CARDS ── */
+.products-section { margin-top: 2.5rem; }
+
+.products-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+
+.products-sub {
+  font-size: 0.82rem;
+  color: var(--text3);
+  font-family: "Space Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.product-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.product-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.product-card:hover::before { opacity: 1; }
+
+.product-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+
+.product-cat {
+  font-family: "Space Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.product-name {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+  line-height: 1.35;
+}
+
+.product-desc {
+  font-size: 0.78rem;
+  color: var(--text3);
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+}
+
+.product-brand {
+  font-family: "Space Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--text2);
+  margin-top: -0.2rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+/* ── NEW: product meta row (price / rating) ── */
+.product-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+}
+
+.price-badge {
+  font-family: "Space Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--accent2);
+}
+
+.rating-badge {
+  font-family: "Space Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--text2);
+}
+
+/* ── NEW: match badge (rekomendasi berbobot) ── */
+.match-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  color: #0d0d0f;
+  background: var(--accent2);
+  padding: 0.2rem 0.55rem;
+  border-radius: 100px;
+}
+
+/* ── SECTION HEADING ── */
+.section-heading {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--text2);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section-heading::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+/* ── CAMERA / HINT BOX ── */
+.camera-hint {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  font-size: 0.82rem;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+/* ── NEW: HOME FEATURE GRID ── */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin: 1rem 0 2.5rem;
+}
+
+.feature-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  transition: all 0.25s ease;
+}
+
+.feature-card:hover {
+  border-color: rgba(200, 169, 110, 0.35);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.feature-icon { font-size: 2.2rem; margin-bottom: 0.85rem; }
+
+.feature-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.3rem;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.feature-desc { font-size: 0.82rem; color: var(--text3); line-height: 1.6; }
+
+/* ── NEW: ABOUT CARD ── */
+.about-card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius2);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+/* ── STREAMLIT OVERRIDES ── */
+div[data-testid="stFileUploader"] {
+  background: var(--bg2);
+  border: 1.5px dashed rgba(200, 169, 110, 0.25);
+  border-radius: var(--radius2);
+  padding: 1.5rem;
+}
+
+div[data-testid="stFileUploader"]:hover { border-color: rgba(200, 169, 110, 0.5); }
+
+div[data-testid="stFileUploader"] label {
+  color: var(--text2) !important;
+  font-family: "DM Sans", sans-serif !important;
+}
+
+button[kind="primary"], .stButton > button {
+  background: var(--accent) !important;
+  color: #0d0d0f !important;
+  border: none !important;
+  border-radius: 100px !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 0.88rem !important;
+  padding: 0.6rem 2rem !important;
+  transition: all 0.2s ease !important;
+  letter-spacing: 0.02em !important;
+}
+
+button[kind="primary"]:hover, .stButton > button:hover {
+  background: var(--accent3) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(200, 169, 110, 0.3) !important;
+}
+
+.stButton > button[kind="secondary"] {
+  background: transparent !important;
+  color: var(--text2) !important;
+  border: 1px solid var(--border2) !important;
+}
+
+.stButton > button[kind="secondary"]:hover {
+  color: var(--text) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  transform: none;
+  box-shadow: none !important;
+}
+
+div[data-testid="stImage"] img {
+  border-radius: var(--radius) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.stSpinner > div { border-top-color: var(--accent) !important; }
+div[data-testid="stColumn"], div[data-testid="column"] { padding: 0 0.5rem; }
+
+div[data-testid="stAlert"] {
+  border-radius: var(--radius) !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg2) !important;
+}
+
+/* Tabs styling */
+.stTabs [data-baseweb="tab-list"] {
+  background: var(--bg2) !important;
+  border-radius: 100px !important;
+  padding: 0.3rem !important;
+  gap: 0.25rem !important;
+  border: 1px solid var(--border) !important;
+  width: fit-content !important;
+  margin: 0 auto !important;
+  flex-wrap: wrap !important;
+}
+
+.stTabs [data-baseweb="tab"] {
+  border-radius: 100px !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 0.85rem !important;
+  color: var(--text2) !important;
+  padding: 0.45rem 1.3rem !important;
+}
+
+.stTabs [aria-selected="true"] { background: var(--accent) !important; color: #0d0d0f !important; }
+.stTabs [data-baseweb="tab-highlight"] { display: none !important; }
+.stTabs [data-baseweb="tab-border"] { display: none !important; }
+
+/* ── NEW: NAVBAR — desktop pakai pill horizontal, HP pakai drawer buatan sendiri ── */
+
+/* Navbar horizontal (area utama). Default tersembunyi, dimunculkan lagi
+   khusus di layar lebar lewat media query di bawah. */
+.st-key-navbar-top {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .st-key-navbar-top {
+    display: block;
+    max-width: fit-content;
+    margin: 0 auto 2.5rem !important;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.35rem;
+  }
+
+  .st-key-navbar-top div[data-testid="stHorizontalBlock"] {
+    gap: 0.25rem !important;
+    width: auto !important;
+    flex-wrap: nowrap !important;
+  }
+
+  /* Streamlit by default divides columns into equal widths (flex: 1 1 0%),
+     which squeezes longer labels like "Ensiklopedia Ras" into a box
+     narrower than their own text and makes them look cut off / overlapping
+     the next pill. Force each column to size to its own button instead. */
+  .st-key-navbar-top div[data-testid="stColumn"],
+  .st-key-navbar-top div[data-testid="column"] {
+    width: auto !important;
+    flex: none !important;
+    min-width: 0 !important;
+  }
+
+  .st-key-navbar-top .stButton > button {
+    padding: 0.5rem 1.3rem !important;
+    font-size: 0.85rem !important;
+    white-space: nowrap;
+  }
+
+  .st-key-navbar-top .stButton > button[kind="secondary"] {
+    background: transparent !important;
+    color: var(--text2) !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .st-key-navbar-top .stButton > button[kind="secondary"]:hover {
+    color: var(--text) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    transform: none !important;
+  }
+
+  .st-key-navbar-top .stButton > button[kind="primary"] {
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  /* Drawer mobile & tombol hamburger tidak dipakai sama sekali di desktop */
+  .mobile-nav-toggle-btn,
+  .mobile-nav-overlay,
+  .st-key-navbar-mobile {
+    display: none !important;
+  }
+}
+
+/* ── Drawer mobile buatan sendiri (checkbox + CSS :has(), tanpa st.sidebar) ── */
+
+.mobile-nav-toggle-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mobile-nav-toggle-btn {
+  display: none;
+}
+
+.mobile-nav-overlay {
+  display: none;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.25rem 1.25rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-brand-emoji { font-size: 1.6rem; }
+
+.sidebar-brand-text {
+  flex: 1;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.15rem;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.mobile-nav-close {
+  font-size: 1.1rem;
+  color: var(--text2);
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+}
+
+.st-key-navbar-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.st-key-navbar-mobile .stButton > button {
+  justify-content: flex-start !important;
+  padding: 0.6rem 1rem !important;
+  font-size: 0.88rem !important;
+  border-radius: 12px !important;
+  white-space: nowrap;
+}
+
+/* Streamlit membungkus isi tombol (ikon + teks) dalam div/span internal yang
+   defaultnya center. justify-content di atas cuma ngatur tombolnya sendiri,
+   jadi wrapper dalam ini juga perlu dipaksa rata kiri supaya teksnya
+   beneran nempel kiri, bukan cuma keliatan center di tengah tombol. */
+.st-key-navbar-mobile .stButton > button > div,
+.st-key-navbar-mobile .stButton > button span {
+  justify-content: flex-start !important;
+  text-align: left !important;
+  width: 100%;
+}
+
+.st-key-navbar-mobile .stButton > button[kind="secondary"] {
+  background: transparent !important;
+  color: var(--text2) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+
+.st-key-navbar-mobile .stButton > button[kind="secondary"]:hover {
+  color: var(--text) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: var(--border2) !important;
+  transform: none !important;
+}
+
+.st-key-navbar-mobile .stButton > button[kind="primary"] {
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+@media (max-width: 768px) {
+  .mobile-nav-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    width: 46px;
+    height: 46px;
+    background: var(--accent);
+    color: #0d0d0f;
+    border-radius: 12px;
+    font-size: 1.35rem;
+    cursor: pointer;
+    /* Streamlit's own header bar renders at z-index: 999990 and sits on top
+       of normal page content, which was hiding/blocking this button on
+       mobile. We go above it so the toggle is always visible & tappable. */
+    z-index: 999995;
+    box-shadow: var(--shadow);
+  }
+
+  .mobile-nav-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 999992;
+  }
+
+  .st-key-navbar-mobile {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 78vw;
+    max-width: 300px;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 4.5rem 1.25rem 1.5rem;
+    overflow-y: auto;
+    transform: translateX(-105%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 999993;
+  }
+
+  body:has(.mobile-nav-toggle-input:checked) .st-key-navbar-mobile {
+    transform: translateX(0);
+  }
+
+  body:has(.mobile-nav-toggle-input:checked) .mobile-nav-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* ── NEW: source toggle (radio) di tab Deteksi Ras ── */
+div[data-testid="stRadio"] > div[role="radiogroup"] {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 0.3rem;
+  gap: 0.25rem !important;
+  width: fit-content;
+}
+
+div[data-testid="stRadio"] label {
+  border-radius: 100px;
+  padding: 0.4rem 1.2rem !important;
+  font-size: 0.85rem !important;
+  color: var(--text2) !important;
+  transition: all 0.2s ease;
+}
+
+div[data-testid="stRadio"] label:has(input:checked) {
+  background: var(--accent);
+  color: #0d0d0f !important;
+}
+
+div[data-testid="stRadio"] input { display: none; }
+
+/* Multiselect / select-slider tweaks for quiz tab */
+div[data-baseweb="select"] > div {
+  background: var(--bg2) !important;
+  border-color: var(--border2) !important;
+}
+
+span[data-baseweb="tag"] {
+  background: var(--accent) !important;
+  color: #0d0d0f !important;
+}
